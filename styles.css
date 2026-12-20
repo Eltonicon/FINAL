@@ -134,7 +134,6 @@ li:nth-child(n):not(.cat){border:1px solid #bcd6f2;border-radius:1.5rem;padding:
 body h1{border-radius:999px;padding:.7rem 1.25rem;margin:0 0 .75rem}
 .nm{font-size:clamp(1.8rem,8vw,2.4rem)}
 .sub{font-size:.7rem;letter-spacing:.3em;margin-top:0}
-
 /* Admin app */
 .admin-mode #top,.admin-mode nav,.admin-mode #bar,.admin-mode #splash,.admin-mode #where,.admin-mode #cart,.admin-mode #pay,.admin-mode #log,.admin-mode #dates,.admin-mode #live,.admin-mode #livemsg{display:none!important}
 .admin-mode main{padding-bottom:2rem}
@@ -146,3 +145,11 @@ body h1{border-radius:999px;padding:.7rem 1.25rem;margin:0 0 .75rem}
 #adminlogin input{font:inherit;padding:.7rem;border:1px solid #cbd5e1;border-radius:.5rem}
 #adminlogin p{margin:0;color:#b91c1c}
 .admin-mode main>button{display:none}
+/* Layout: phones keep 2 columns; computers get a wider page with many columns and rows */
+@media (min-width: 700px) {
+  main { max-width: 72rem; }
+  .menu { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1rem; }
+  .menu .pic { width: 8rem; height: 8rem; }
+  /* everything except the food grid stays a comfortable reading width */
+  #list:not(.menu), #cart, #log, #where, #pay, #dates, .hub { max-width: 40rem; margin-left: auto; margin-right: auto; }
+}
